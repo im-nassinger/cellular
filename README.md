@@ -77,7 +77,7 @@ For full control, any object with a `step(grid)` method is a rule.
 | `grid.randomize(density, state?, random?)`, `grid.clear()` | Fill or empty the grid. |
 | `grid.cells` | The raw `Uint8Array`, row by row. |
 | `new GridRenderer(grid)` | Draws the grid to a canvas. |
-| `renderer.draw(context, { scale, colors })` | `colors[state]` is a `#rrggbb` string. Each cell becomes `scale` pixels. |
+| `renderer.draw(context, { scale, colors })` | `colors[state]` is a `#rrggbb` string, or `#rrggbbaa` for see-through cells. Each cell becomes `scale` pixels. |
 | `renderer.pixels`, `renderer.present(context, scale)` | For custom colors (fades, glows): write packed colors into `pixels`, then present. `packColor('#rrggbb')` makes one. |
 
 ## How it works
