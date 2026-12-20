@@ -1,3 +1,12 @@
-// Generic cellular automaton simulator: Game of Life, any B/S rule, falling sand and Wireworld.
-// Not implemented yet. See README.md for the planned API.
-export {};
+export { Grid } from './Grid.ts';
+export type { GridOptions } from './Grid.ts';
+export type { Rule } from './Rule.ts';
+export { cellRule } from './rules/cellRule.ts';
+export type { CellFunction, NeighborReader } from './rules/cellRule.ts';
+export { lifeLike } from './rules/lifeLike.ts';
+export { sand, SandCell } from './rules/sand.ts';
+export type { Material, SandOptions } from './rules/sand.ts';
+export { wireworld, WireworldCell } from './rules/wireworld.ts';
+export { GridRenderer } from './GridRenderer.ts';
+export type { DrawOptions } from './GridRenderer.ts';
+export { packColor } from './color.ts';
