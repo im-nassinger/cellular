@@ -33,6 +33,6 @@
     "url": "git+https://github.com/im-nassinger/cellular.git"
   },
   "devDependencies": {
-    "typescript": "^5.6.0"
+    "typescript": "^5.8.0"
   }
 }
