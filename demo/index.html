@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@nassinger/cellular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="title">cellular</h1>
+  <p class="subtitle" id="hint"></p>
+</header>
+<nav class="pills" id="scenes"></nav>
+<div class="controls">
+  <nav class="pills small" id="tools"></nav>
+  <form class="rule" id="rule-form" hidden>
+    <input id="rule-input" spellcheck="false" autocomplete="off" aria-label="Life-like rule">
+    <nav class="pills small" id="presets"></nav>
+  </form>
+</div>
+<canvas class="stage" id="stage"></canvas>
+<p class="stats" id="stats"></p>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
