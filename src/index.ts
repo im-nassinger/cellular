@@ -10,3 +10,6 @@ export { wireworld, WireworldCell } from './rules/wireworld.ts';
 export { GridRenderer } from './GridRenderer.ts';
 export type { DrawOptions } from './GridRenderer.ts';
 export { packColor } from './color.ts';
+export { elements, Element, SHADES, elementOf, elementState } from './rules/elements.ts';
+export type { ElementName, ElementsOptions } from './rules/elements.ts';
+export { elementPalette } from './elementPalette.ts';
