@@ -13,3 +13,5 @@ export { packColor } from './color.ts';
 export { elements, Element, SHADES, elementOf, elementState } from './rules/elements.ts';
 export type { ElementName, ElementsOptions } from './rules/elements.ts';
 export { elementPalette } from './elementPalette.ts';
+export { lifePatterns, flipPattern } from './lifePatterns.ts';
+export type { LifePatternName } from './lifePatterns.ts';

@@ -65,6 +65,22 @@ export class Grid {
         }
     }
 
+    // Writes a text pattern with its top-left corner at (left, top). Characters other than '.' and ' '
+    // become `state`; dots and spaces leave the cell as it is.
+    stamp(pattern: string[], left: number, top: number, state = 1) {
+        for (let row = 0; row < pattern.length; row++) {
+            for (let column = 0; column < pattern[row].length; column++) {
+                const character = pattern[row][column];
+                const isBlank = character === '.' || character === ' ';
+                if (isBlank) continue;
+
+                const x = this.wrap ? wrapIndex(left + column, this.width) : left + column;
+                const y = this.wrap ? wrapIndex(top + row, this.height) : top + row;
+                this.set(x, y, state);
+            }
+        }
+    }
+
     countNeighbors(x: number, y: number, state: number) {
         let count = 0;
 

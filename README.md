@@ -73,6 +73,8 @@ For full control, any object with a `step(grid)` method is a rule.
 | `grid.get(x, y)`, `grid.set(x, y, state)` | Read and write one cell. Outside the grid, `get` returns 0 and `set` does nothing (unless wrapping). |
 | `grid.paint(x, y, radius, state)` | Fills a disc of cells. |
 | `grid.step(rule)` | Runs one generation and adds 1 to `grid.generation`. |
+| `grid.stamp(pattern, left, top, state?)` | Writes a text pattern such as `['.O.', '..O', 'OOO']`. Dots and spaces are skipped. Wraps if the grid does. |
+| `lifePatterns.glider`, `.spaceship`, `.pulsar`, `.acorn`, `.gun` | Famous Life patterns, ready for `stamp`. `flipPattern(pattern, flipX, flipY)` turns them around. |
 | `grid.countNeighbors(x, y, state)` | How many of the 8 neighbors have that state. |
 | `grid.count(state)` | How many cells have that state. |
 | `grid.randomize(density, state?, random?)`, `grid.clear()` | Fill or empty the grid. |
