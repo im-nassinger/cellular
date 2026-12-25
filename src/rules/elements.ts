@@ -30,7 +30,8 @@ export function elementState(element: number, shade: number) {
 }
 
 type Behavior = {
-    moves: 'never' | 'falls' | 'flows' | 'rises';
+    // drops: straight down into empty space only, so a plant lands and stacks but never sinks through water it grows into.
+    moves: 'never' | 'drops' | 'falls' | 'flows' | 'rises';
     // Heavier grains and liquids sink through lighter liquids.
     density: number;
     // Sideways cells a liquid may slide per step.
@@ -42,7 +43,7 @@ type Behavior = {
 const BEHAVIORS: Behavior[] = [];
 BEHAVIORS[Element.empty] = { moves: 'never', density: 0, spread: 0, mobility: 0 };
 BEHAVIORS[Element.wall] = { moves: 'never', density: 99, spread: 0, mobility: 0 };
-BEHAVIORS[Element.plant] = { moves: 'never', density: 99, spread: 0, mobility: 0 };
+BEHAVIORS[Element.plant] = { moves: 'drops', density: 99, spread: 0, mobility: 1 };
 BEHAVIORS[Element.sand] = { moves: 'falls', density: 4, spread: 0, mobility: 1 };
 BEHAVIORS[Element.stone] = { moves: 'falls', density: 5, spread: 0, mobility: 1 };
 BEHAVIORS[Element.oil] = { moves: 'flows', density: 1, spread: 3, mobility: 1 };
@@ -76,7 +77,7 @@ export function elements(options: ElementsOptions = {}): Rule {
 
 // A falling-sand world with reactions. Updates in place from the bottom row up, like `sand`.
 // Each cell first reacts with one random neighbor (fire spreads, lava meets water, plants drink),
-// then moves: grains fall, liquids fall and flow, gases rise.
+// then moves: grains fall, plants drop, liquids fall and flow, gases rise.
 class ElementsRule implements Rule {
     private readonly random: () => number;
     private grid: Grid | undefined;
@@ -216,6 +217,12 @@ class ElementsRule implements Rule {
         const behavior = BEHAVIORS[element];
         if (behavior.moves === 'never') return;
         if (this.random() >= behavior.mobility) return;
+
+        if (behavior.moves === 'drops') {
+            const isBelowEmpty = this.grid!.contains(x, y + 1) && this.elementAt(x, y + 1) === Element.empty;
+            if (isBelowEmpty) this.swap(x, y, x, y + 1);
+            return;
+        }
 
         const side = this.random() < 0.5 ? -1 : 1;
 
